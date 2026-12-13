@@ -1,4 +1,4 @@
-package src;
+
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -12,10 +12,12 @@ public class QuoteManager {
     private LocalDate cachedDate;
     private Quote cachedQuote;
 
+
     public Quote getTodayQuote() {
 
         LocalDate today = LocalDate.now();
 
+    
         if (today.equals(cachedDate) && cachedQuote != null) {
             return cachedQuote;
         }
@@ -23,6 +25,7 @@ public class QuoteManager {
         try {
             String[] savedData = storage.load();
 
+            
             if (savedData != null) {
 
                 LocalDate savedDate = LocalDate.parse(savedData[0]);
@@ -40,6 +43,7 @@ public class QuoteManager {
                 }
             }
 
+        
             Quote newQuote = getRandomQuote();
 
             storage.save(today.toString(), newQuote.getId());
@@ -61,6 +65,7 @@ public class QuoteManager {
             return newQuote;
         }
     }
+
 
     private Quote getRandomQuote() {
 

@@ -1,4 +1,4 @@
-package src;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -8,6 +8,7 @@ import java.util.List;
 public class QuoteStorage {
 
     private final Path filePath = Path.of("today_quote.txt");
+
 
     public String[] load() throws IOException {
 
@@ -23,7 +24,8 @@ public class QuoteStorage {
 
         return new String[]{lines.get(0), lines.get(1)};
     }
-    
+
+
     public void save(String date, String quoteId) throws IOException {
 
         String data = date + "\n" + quoteId;
