@@ -12,12 +12,10 @@ public class QuoteManager {
     private LocalDate cachedDate;
     private Quote cachedQuote;
 
-    // 오늘의 명언 가져오기
     public Quote getTodayQuote() {
 
         LocalDate today = LocalDate.now();
 
-        // 이미 오늘의 명언을 가져왔다면 저장된 명언 반환
         if (today.equals(cachedDate) && cachedQuote != null) {
             return cachedQuote;
         }
@@ -25,7 +23,6 @@ public class QuoteManager {
         try {
             String[] savedData = storage.load();
 
-            // 저장된 날짜가 오늘인지 확인
             if (savedData != null) {
 
                 LocalDate savedDate = LocalDate.parse(savedData[0]);
@@ -43,7 +40,6 @@ public class QuoteManager {
                 }
             }
 
-            // 오늘의 명언이 없으면 새로운 명언 선택
             Quote newQuote = getRandomQuote();
 
             storage.save(today.toString(), newQuote.getId());
@@ -66,7 +62,6 @@ public class QuoteManager {
         }
     }
 
-    // 랜덤 명언 선택
     private Quote getRandomQuote() {
 
         ArrayList<Quote> quotes = QuoteData.getAllQuotes();
