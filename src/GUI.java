@@ -21,7 +21,7 @@ public class GUI {
 
         Stage stage = new Stage();
 
-        Label logo = new Label("WorldLight");
+        Label logo = new Label("WordLight");
         logo.setStyle(
             "-fx-font-size: 32px;" +
             "-fx-font-weight: bold;" +
