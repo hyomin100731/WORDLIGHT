@@ -1,0 +1,14 @@
+
+{
+    "java.project.sourcePaths": [
+        "src"
+    ],
+    "java.project.outputPath": "out",
+    "java.project.referencedLibraries": [
+        "C:/Users/hyomi/OneDrive/Desktop/javafx-sdk-25/lib/*.jar"
+    ],
+    "code-runner.runInTerminal": true,
+    "code-runner.executorMap": {
+        "java": "cd $dir && javac --module-path \"C:\\Users\\hyomi\\OneDrive\\Desktop\\javafx-sdk-25\\lib\" --add-modules javafx.controls $fileName && java --module-path \"C:\\Users\\hyomi\\OneDrive\\Desktop\\javafx-sdk-25\\lib\" --add-modules javafx.controls $fileNameWithoutExt"
+    }
+}
